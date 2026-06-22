@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SkillSwap - Match Discovery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dcd8e5",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "tertiary-container": "#008645",
+                        "on-secondary-fixed-variant": "#004e5b",
+                        "on-tertiary-container": "#f6fff4",
+                        "outline": "#777587",
+                        "tertiary": "#006a35",
+                        "background": "#fcf8ff",
+                        "primary": "#4d41df",
+                        "secondary-container": "#69e5ff",
+                        "surface-container-high": "#eae6f3",
+                        "secondary": "#006878",
+                        "secondary-fixed": "#a7edff",
+                        "on-surface": "#1b1b24",
+                        "on-secondary-container": "#006575",
+                        "on-background": "#1b1b24",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#100069",
+                        "surface-container-highest": "#e4e1ee",
+                        "surface-tint": "#4f44e2",
+                        "inverse-surface": "#302f39",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001f25",
+                        "surface": "#fcf8ff",
+                        "on-primary-container": "#fffbff",
+                        "tertiary-fixed": "#6bfe9c",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-fixed": "#00210c",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f6f2ff",
+                        "inverse-primary": "#c4c0ff",
+                        "inverse-on-surface": "#f3effc",
+                        "surface-bright": "#fcf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0ecf9",
+                        "on-primary-fixed-variant": "#3622ca",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#c4c0ff",
+                        "tertiary-fixed-dim": "#4ae183",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e3dfff",
+                        "secondary-fixed-dim": "#58d6f1",
+                        "primary-container": "#675df9",
+                        "outline-variant": "#c7c4d8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "container-max": "1280px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "badge-text": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "badge-text": ["13px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-primary {
+            background: linear-gradient(135deg, theme('colors.primary'), theme('colors.secondary'));
+        }
+
+        .text-gradient-primary {
+            background: linear-gradient(135deg, theme('colors.primary'), theme('colors.secondary'));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+    <!-- TopNavBar -->
+    <header
+        class="bg-surface/80 dark:bg-surface-container-high/80 backdrop-blur-md docked full-width top-0 sticky z-50 bg-surface-container-low dark:bg-surface-container shadow-[0_4px_20px_rgba(108,99,255,0.08)] shadow-sm dark:shadow-none hidden md:block">
+        <div class="flex justify-between items-center w-full px-gutter h-16 max-w-container-max mx-auto">
+            <div class="flex items-center gap-md">
+                <span
+                    class="font-title-md text-title-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">SkillSwap</span>
+                <div class="relative hidden lg:block">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2 bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-body-md font-body-md text-on-surface w-64"
+                        placeholder="Search skills, users..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-sm">
+                <button
+                    class="p-2 text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-secondary-container/10 transition-all duration-200 rounded-full">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button
+                    class="p-2 text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-secondary-container/10 transition-all duration-200 rounded-full">
+                    <span class="material-symbols-outlined">workspace_premium</span>
+                </button>
+                <button
+                    class="p-2 text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-secondary-container/10 transition-all duration-200 rounded-full">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                </button>
+                <img alt="Student avatar with status"
+                    class="w-8 h-8 rounded-full ml-sm object-cover border-2 border-primary"
+                    data-alt="A small circular avatar of a college student smiling warmly. High quality, professional headshot in a campus setting. Modern lighting, clean background. Corporate yet youthful vibe."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV0gZ52ZN2yeM--8nKWCP-u73J0X5Gi84RX-V7wwCyqiBacamxPLQfN3zkT5UySjRj1bNbjdHybXS63QunfgICyhs3Xo1HbJ6jqSpN-9KH2acrt_MYOZSUcOCZK36GSNgf67ReQ_lZdAM3zlgGlpZrOErT5dGGE-cYQkWT_RCzOyW-8poowJk-oFC_ICswRPS78v4WJB86YkU-XTd53q8gMDg8bxI2d0I1NV0nDGhSEENa4_ijfu35WN4wnv3a8-hCHLXfRq6OJL4" />
+            </div>
+        </div>
+    </header>
+    <!-- Mobile Top Header (Fallback) -->
+    <header class="md:hidden bg-surface p-4 flex justify-between items-center sticky top-0 z-50 shadow-sm">
+        <span class="font-title-md text-title-md font-extrabold text-primary tracking-tight">SkillSwap</span>
+        <img alt="Student avatar" class="w-8 h-8 rounded-full object-cover border border-outline"
+            data-alt="A small circular avatar of a college student smiling warmly. High quality, professional headshot in a campus setting. Modern lighting, clean background. Corporate yet youthful vibe."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtcM1NRTE7YvpysWKkBSt6P3AIkIdw4SPWJW6CsT_hR2xNtA8-zDOjO7UTU4z4tiegpQc19TLWBRSaBslDTOV-5gLseIaHdB2D1DbJstGwvQS1B1kDXCUwAdMb1WtERi1_iznK4F1HV3tvKrbcYpzdywZn3mZDGRzuVyT8zRyI_fzQkCcXtcqLxN7ad2_BEBNBE2X6D_E3uGhLarKR5owsDhFmPV1oJnngdqTAMZbf0lDf1cC_NEOxoMXJi6mrO7mQtoc7xx_AD3U" />
+    </header>
+    <div class="flex flex-1 max-w-container-max mx-auto w-full relative">
+        <!-- SideNavBar -->
+        <aside
+            class="bg-surface dark:bg-surface-container-low h-screen w-64 fixed left-0 top-0 overflow-y-auto border-r border-outline-variant dark:border-outline/20 hidden lg:flex flex-col gap-sm p-md pt-24 z-40">
+            <div class="mb-lg flex flex-col items-center text-center">
+                <div
+                    class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center mb-sm shadow-sm">
+                    <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                </div>
+                <h2 class="font-title-md text-title-md text-on-surface font-bold">IIT Bombay</h2>
+                <p class="font-label-caps text-label-caps text-on-surface-variant mt-1">Computer Science Dept.</p>
+            </div>
+            <nav class="flex flex-col gap-xs flex-1">
+                <a class="flex items-center gap-sm px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl font-body-md text-body-md"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+                <a class="flex items-center gap-sm px-4 py-3 bg-secondary-container dark:bg-secondary-fixed-dim text-on-secondary-container dark:text-on-secondary-fixed rounded-xl font-bold shadow-sm font-body-md text-body-md scale-102 transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span>
+                    Matches
+                </a>
+                <a class="flex items-center gap-sm px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl font-body-md text-body-md"
+                    href="#">
+                    <span class="material-symbols-outlined">trending_up</span>
+                    Skill Gap
+                </a>
+                <a class="flex items-center gap-sm px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl font-body-md text-body-md"
+                    href="#">
+                    <span class="material-symbols-outlined">assignment_ind</span>
+                    Portfolio
+                </a>
+                <a class="flex items-center gap-sm px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl font-body-md text-body-md"
+                    href="#">
+                    <span class="material-symbols-outlined">library_books</span>
+                    Resources
+                </a>
+            </nav>
+            <div class="mt-auto pt-lg">
+                <button
+                    class="w-full gradient-primary text-on-primary py-3 rounded-lg font-title-md text-title-md shadow-sm hover:shadow-md transition-all">Pro
+                    Swap</button>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 w-full lg:ml-64 px-4 md:px-gutter py-lg pb-32 md:pb-lg flex flex-col gap-lg">
+            <!-- Header Section -->
+            <div>
+                <h1
+                    class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">
+                    Discover Matches</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">Find peers seeking your skills and offering
+                    what you want to learn.</p>
+            </div>
+            <!-- Filter Bar -->
+            <div class="glass-panel p-4 rounded-xl flex flex-col md:flex-row gap-4 items-end shadow-sm">
+                <div class="flex-1 w-full relative">
+                    <label class="block font-label-caps text-label-caps text-on-surface-variant mb-1">Skill</label>
+                    <div class="relative">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+                        <input
+                            class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md font-body-md"
+                            placeholder="e.g. Python, Figma..." type="text" />
+                    </div>
+                </div>
+                <div class="w-full md:w-auto min-w-[150px]">
+                    <label class="block font-label-caps text-label-caps text-on-surface-variant mb-1">Course
+                        Code</label>
+                    <input
+                        class="w-full px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md font-body-md uppercase"
+                        placeholder="e.g. CS201" type="text" />
+                </div>
+                <div class="w-full md:w-auto min-w-[180px]">
+                    <label class="block font-label-caps text-label-caps text-on-surface-variant mb-1">Department</label>
+                    <select
+                        class="w-full px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary text-body-md font-body-md appearance-none">
+                        <option>Any Department</option>
+                        <option>Computer Science</option>
+                        <option>Design</option>
+                        <option>Business</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2 pb-2 pl-2">
+                    <input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary"
+                        id="same-college" type="checkbox" />
+                    <label class="font-badge-text text-badge-text text-on-surface whitespace-nowrap cursor-pointer"
+                        for="same-college">Same College Only</label>
+                </div>
+            </div>
+            <!-- Results Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-md">
+                <!-- Match Card 1 -->
+                <article
+                    class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-sm hover:shadow-md hover:scale-[1.01] transition-all relative group flex flex-col h-full">
+                    <div class="absolute top-md right-md flex items-center justify-center w-12 h-12">
+                        <svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+                            <path class="text-surface-variant"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none" stroke="currentColor" stroke-width="3"></path>
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none" stroke="url(#grad1)" stroke-dasharray="87, 100" stroke-linecap="round"
+                                stroke-width="3"></path>
+                            <defs>
+                                <lineargradient id="grad1" x1="0%" x2="100%" y1="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#4d41df"></stop>
+                                    <stop offset="100%" stop-color="#006878"></stop>
+                                </lineargradient>
+                            </defs>
+                        </svg>
+                        <span class="absolute font-badge-text text-badge-text text-primary">87%</span>
+                    </div>
+                    <div class="flex items-start gap-4 mb-lg">
+                        <img alt="Priya's Profile"
+                            class="w-16 h-16 rounded-full object-cover border-2 border-secondary-container"
+                            data-alt="A portrait of a young Indian female college student named Priya. She looks creative and approachable, wearing casual campus attire. Bright, natural lighting typical of an energetic academic environment."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpi8bjtNuSmIi0cuRkA6Pa15uJOkay1k_YK3FCikDO9Qy_GQpzFBuIAXiC9loxCG9NAn_meup0z64Oq_NFkzXEwpAIS_prZF9t3uEHBDOjj_PKT2fAinnBmBkLekF52T-wpkl4cqFWRDL8mK3tkdbnACtw-pJLIHBAbeWry58athcNnrpF4nj0TNMlgo47Gr3jKD5y-6MIO7FX81FqdwTiNnX1KliwVi_YYsUj9n2S-u2u-eX3gLyRWRDqLFuiF6SRvtn89Unhsmo" />
+                        <div>
+                            <h3 class="font-title-md text-title-md text-on-surface">Priya S.</h3>
+                            <div class="flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-outline text-sm">school</span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">IIT Bombay •
+                                    CS201</span>
+                            </div>
+                            <span
+                                class="inline-flex items-center gap-1 mt-2 px-2 py-1 bg-surface-container-high rounded text-xs font-badge-text text-badge-text text-primary">
+                                <span class="material-symbols-outlined text-[14px]">verified</span> Same College
+                            </span>
+                        </div>
+                    </div>
+                    <div class="space-y-4 flex-1">
+                        <div>
+                            <p class="font-label-caps text-label-caps text-outline mb-2">Can Teach You</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-[#9D4EDD]/10 text-[#9D4EDD] rounded-full font-badge-text text-badge-text border border-[#9D4EDD]/20">Canva
+                                    Design</span>
+                                <span
+                                    class="px-3 py-1 bg-[#9D4EDD]/10 text-[#9D4EDD] rounded-full font-badge-text text-badge-text border border-[#9D4EDD]/20">UI
+                                    Basics</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center py-1">
+                            <span
+                                class="material-symbols-outlined text-outline-variant rotate-90 md:rotate-0">swap_horiz</span>
+                        </div>
+                        <div>
+                            <p class="font-label-caps text-label-caps text-outline mb-2">Wants to Learn</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-[#0077B6]/10 text-[#0077B6] rounded-full font-badge-text text-badge-text border border-[#0077B6]/20">Python</span>
+                                <span
+                                    class="px-3 py-1 bg-[#0077B6]/10 text-[#0077B6] rounded-full font-badge-text text-badge-text border border-[#0077B6]/20">Data
+                                    Structs</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-lg pt-4 border-t border-outline-variant">
+                        <button
+                            class="w-full py-2 px-4 gradient-primary text-on-primary rounded-lg font-title-md text-title-md shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">send</span>
+                            Send Swap Request
+                        </button>
+                    </div>
+                </article>
+                <!-- Match Card 2 -->
+                <article
+                    class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-sm hover:shadow-md hover:scale-[1.01] transition-all relative group flex flex-col h-full">
+                    <div class="absolute top-md right-md flex items-center justify-center w-12 h-12">
+                        <svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+                            <path class="text-surface-variant"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none" stroke="currentColor" stroke-width="3"></path>
+                            <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none" stroke="url(#grad2)" stroke-dasharray="92, 100" stroke-linecap="round"
+                                stroke-width="3"></path>
+                            <defs>
+                                <lineargradient id="grad2" x1="0%" x2="100%" y1="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#4d41df"></stop>
+                                    <stop offset="100%" stop-color="#006878"></stop>
+                                </lineargradient>
+                            </defs>
+                        </svg>
+                        <span class="absolute font-badge-text text-badge-text text-primary">92%</span>
+                    </div>
+                    <div class="flex items-start gap-4 mb-lg">
+                        <img alt="Rahul's Profile"
+                            class="w-16 h-16 rounded-full object-cover border-2 border-secondary-container"
+                            data-alt="A portrait of a male Indian college student named Rahul. He looks analytical and focused, perhaps in a campus library setting. High quality, crisp focus, soft academic lighting."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpymXO21kAMaZMYM6hZaZG9nBK9P9JDRuZ2amqglawW0ODU9PK4McXysBhluvbCMa4kq-bPZew0PQboZ3dyG_qAcMULloBS23Npen1P4tX_AF2mGnF6QBgVdvoS6LkpztFCanKwXIeuiN1IgjV1sVlFQNJgzWNhXVlh_VYtI4jjvH7KcS1W9ZxKn5tpik3VckaHSHnE9hq4e657lCQFBxvdC2FeKSYVhUMj7G3YDDvfLh87HyHKJMNPI3jVpQDzsoglxabIo1BXkk" />
+                        <div>
+                            <h3 class="font-title-md text-title-md text-on-surface">Rahul M.</h3>
+                            <div class="flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-outline text-sm">school</span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">NIT Delhi •
+                                    Design101</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 flex-1">
+                        <div>
+                            <p class="font-label-caps text-label-caps text-outline mb-2">Can Teach You</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-[#0077B6]/10 text-[#0077B6] rounded-full font-badge-text text-badge-text border border-[#0077B6]/20">Python</span>
+                                <span
+                                    class="px-3 py-1 bg-[#0077B6]/10 text-[#0077B6] rounded-full font-badge-text text-badge-text border border-[#0077B6]/20">Algorithms</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center py-1">
+                            <span
+                                class="material-symbols-outlined text-outline-variant rotate-90 md:rotate-0">swap_horiz</span>
+                        </div>
+                        <div>
+                            <p class="font-label-caps text-label-caps text-outline mb-2">Wants to Learn</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-3 py-1 bg-[#9D4EDD]/10 text-[#9D4EDD] rounded-full font-badge-text text-badge-text border border-[#9D4EDD]/20">Figma</span>
+                                <span
+                                    class="px-3 py-1 bg-[#FB5607]/10 text-[#FB5607] rounded-full font-badge-text text-badge-text border border-[#FB5607]/20">Video
+                                    Editing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-lg pt-4 border-t border-outline-variant">
+                        <button
+                            class="w-full py-2 px-4 bg-transparent border border-primary text-primary hover:bg-primary/5 rounded-lg font-title-md text-title-md transition-all flex items-center justify-center gap-2">
+                            View Profile
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </div>
+    <!-- Bottom Mobile Nav (Only visible on small screens when needed, though SideNav handles most navigation) -->
+    <nav
+        class="md:hidden fixed bottom-0 w-full bg-surface-container-lowest border-t border-outline-variant shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-50 px-4 py-2 flex justify-between items-center pb-safe">
+        <a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-label-caps text-[10px] mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center p-2 text-primary" href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">handshake</span>
+            <span class="font-label-caps text-[10px] mt-1">Matches</span>
+        </a>
+        <a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+            <span class="material-symbols-outlined">forum</span>
+            <span class="font-label-caps text-[10px] mt-1">Chat</span>
+        </a>
+        <a class="flex flex-col items-center p-2 text-on-surface-variant" href="#">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-label-caps text-[10px] mt-1">Profile</span>
+        </a>
+    </nav>
+    <!-- Footer -->
+    <footer
+        class="bg-surface-container-lowest dark:bg-surface-container-highest w-full py-lg mt-auto border-t border-outline-variant dark:border-outline/10 hidden md:block">
+        <div
+            class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-md">
+            <span class="font-label-caps text-label-caps text-on-surface-variant dark:text-on-surface-variant">© 2024
+                SkillSwap. Made for students, by students.</span>
+            <div class="flex flex-wrap gap-4 items-center">
+                <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 transition-all"
+                    href="#">Partnerships</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 transition-all"
+                    href="#">Language: English (IN)</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 transition-all"
+                    href="#">Privacy</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline opacity-80 hover:opacity-100 hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 transition-all"
+                    href="#">Terms</a>
+            </div>
+            <span class="font-bold text-primary font-title-md">SkillSwap</span>
+        </div>
+    </footer>
+</body>
+
+</html>

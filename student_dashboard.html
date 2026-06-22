@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Afin's Dashboard - SkillSwap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dcd8e5",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#464555",
+                        "tertiary-container": "#008645",
+                        "on-secondary-fixed-variant": "#004e5b",
+                        "on-tertiary-container": "#f6fff4",
+                        "outline": "#777587",
+                        "tertiary": "#006a35",
+                        "background": "#fcf8ff",
+                        "primary": "#4d41df",
+                        "secondary-container": "#69e5ff",
+                        "surface-container-high": "#eae6f3",
+                        "secondary": "#006878",
+                        "secondary-fixed": "#a7edff",
+                        "on-surface": "#1b1b24",
+                        "on-secondary-container": "#006575",
+                        "on-background": "#1b1b24",
+                        "on-tertiary-fixed-variant": "#005228",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#100069",
+                        "surface-container-highest": "#e4e1ee",
+                        "surface-tint": "#4f44e2",
+                        "inverse-surface": "#302f39",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001f25",
+                        "surface": "#fcf8ff",
+                        "on-primary-container": "#fffbff",
+                        "tertiary-fixed": "#6bfe9c",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-fixed": "#00210c",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f6f2ff",
+                        "inverse-primary": "#c4c0ff",
+                        "inverse-on-surface": "#f3effc",
+                        "surface-bright": "#fcf8ff",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#f0ecf9",
+                        "on-primary-fixed-variant": "#3622ca",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#c4c0ff",
+                        "tertiary-fixed-dim": "#4ae183",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e3dfff",
+                        "secondary-fixed-dim": "#58d6f1",
+                        "primary-container": "#675df9",
+                        "outline-variant": "#c7c4d8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "lg": "40px",
+                        "md": "24px",
+                        "container-max": "1280px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "badge-text": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "badge-text": ["13px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .gradient-primary {
+            background: linear-gradient(135deg, #4d41df 0%, #69e5ff 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #4d41df 0%, #69e5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-surface-container-high/80 backdrop-blur-md text-primary dark:text-inverse-primary docked full-width top-0 sticky z-50 bg-surface-container-low dark:bg-surface-container shadow-[0_4px_20px_rgba(108,99,255,0.08)] shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center w-full px-gutter h-16 max-w-container-max mx-auto">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Button -->
+<button class="md:hidden p-2 text-on-surface-variant hover:bg-primary-container/20 transition-all duration-200 rounded-full">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-title-md text-title-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">SkillSwap</div>
+</div>
+<!-- Web Navigation Cluster -->
+<div class="hidden md:flex items-center gap-lg h-full">
+<a class="h-full flex items-center px-4 font-label-caps text-label-caps text-primary dark:text-inverse-primary font-bold border-b-2 border-primary hover:bg-primary-container/20 transition-all duration-200" href="#">Dashboard</a>
+<a class="h-full flex items-center px-4 font-label-caps text-label-caps text-on-surface-variant dark:text-outline hover:bg-primary-container/20 transition-all duration-200" href="#">Matches</a>
+<a class="h-full flex items-center px-4 font-label-caps text-label-caps text-on-surface-variant dark:text-outline hover:bg-primary-container/20 transition-all duration-200" href="#">Skill Gap</a>
+<a class="h-full flex items-center px-4 font-label-caps text-label-caps text-on-surface-variant dark:text-outline hover:bg-primary-container/20 transition-all duration-200" href="#">Portfolio</a>
+<a class="h-full flex items-center px-4 font-label-caps text-label-caps text-on-surface-variant dark:text-outline hover:bg-primary-container/20 transition-all duration-200" href="#">Resources</a>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-secondary-container/10 transition-all duration-200 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-secondary-container/10 transition-all duration-200 rounded-full">
+<span class="material-symbols-outlined" data-icon="workspace_premium">workspace_premium</span>
+</button>
+<button class="p-2 text-on-surface-variant dark:text-outline hover:bg-primary-container/20 dark:hover:bg-secondary-container/10 transition-all duration-200 rounded-full">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-sm cursor-pointer">
+<img alt="Student avatar with status" class="w-full h-full object-cover" data-alt="A close-up portrait of a young Indian male college student with short dark hair, wearing a casual light grey hoodie. He is outdoors on a bright campus with blurred greenery in the background, lit softly by natural daylight. His expression is confident and approachable, fitting a modern student social platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA6vz6inntRVTQl2OucxSPdaKYn-okETZSQQHrPkuhu3vbRtGjGtCUhGARaNXKwoyEyGPfk5Snd-Bx3Qno2Wjn9poJb_O1SjzEn2GjI0WBfQCP10LkcJ1Z_BiGOqwEOwzX1HcqUdFeuj3jcbr44ZOj9tlXeAWwoXy810xX6lHX88er8pv75NRX4imUtSvAffLycgbAixqu9jECKUIv27M2ZhN_0W9AB_me0bCgnv_-uh4xc77RiOoeJdATqDcdpISOlfbzDm4Sp6w"/>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface dark:bg-surface-container-low text-primary dark:text-primary-fixed-dim h-screen w-64 fixed left-0 top-0 overflow-y-auto border-r border-outline-variant dark:border-outline/20 flat no shadows hidden lg:flex flex-col gap-sm p-md pt-24 z-40">
+<div class="flex items-center gap-md mb-lg px-2">
+<img alt="Campus Logo" class="w-12 h-12 rounded-lg object-cover" data-alt="A stylized logo for a fictional university department. It features a modern geometric crest in deep indigo and bright cyan on a crisp white background. The design is clean, corporate-academic, and highly professional, suggesting an engineering or computer science focus. The lighting is neutral studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrsiv54f6J8jZA8L-X5__3MdKM4sWfi2_Z59wyrF12qf7YAEdqhuLUKJcsAy4UheSIdZFF9iS_tnlCbxzKp-ebpV36wupzjYt8HPbKCYeOCq3bPEhcAFCy0MWiuKB_DDwW3VIDapAowExUEbRB82rqLqJCHvW5F79yrIWXg5X2iObMDtEfFbAReHa9Dryq7FcuMLelAIOoZamF_XrHepSXoZlJNDBq0cj-vXHtOosKYjLQlq9KSs5nTdU9ywUrzMXE5s4kiVP7o5U"/>
+<div>
+<h2 class="font-title-md text-title-md text-primary font-bold">IIT Bombay</h2>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Computer Science Dept.</p>
+</div>
+</div>
+<nav class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md px-4 py-3 bg-secondary-container dark:bg-secondary-fixed-dim text-on-secondary-container dark:text-on-secondary-fixed rounded-xl font-bold shadow-sm scale-102 hover:shadow-md transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="font-label-caps text-label-caps">Matches</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-caps text-label-caps">Skill Gap</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_ind">assignment_ind</span>
+<span class="font-label-caps text-label-caps">Portfolio</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant dark:text-outline-variant hover:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-xl" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-label-caps text-label-caps">Resources</span>
+</a>
+</nav>
+<button class="mt-auto gradient-primary text-on-primary font-title-md text-title-md py-3 rounded-xl shadow-sm hover:opacity-90 transition-opacity">Pro Swap</button>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 lg:ml-64 p-4 md:p-gutter overflow-y-auto max-w-container-max mx-auto w-full">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Center Feed Area (Spans 8 cols on XL) -->
+<div class="xl:col-span-8 flex flex-col gap-gutter">
+<!-- Hero Section -->
+<section class="glass-card rounded-xl p-md md:p-lg flex flex-col md:flex-row items-center justify-between gap-md relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute -right-20 -top-20 w-64 h-64 rounded-full gradient-primary opacity-10 blur-3xl"></div>
+<div class="z-10 w-full md:w-auto">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">Welcome back, <span class="text-gradient">Afin!</span></h1>
+<p class="text-on-surface-variant font-body-md text-body-md mb-md max-w-md">Your next scheduled swap is tomorrow at 2:00 PM. You're making great progress this semester.</p>
+<div class="flex flex-wrap gap-sm">
+<div class="bg-surface border border-primary/20 rounded-lg p-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Current Level</div>
+<div class="font-badge-text text-badge-text text-primary">120 ⚡ Apprentice</div>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-lg p-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="event">event</span>
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant">Next Swap</div>
+<div class="font-badge-text text-badge-text text-tertiary">UX Review (Tom, 2pm)</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Progress Circle Graphic (Simulated) -->
+<div class="relative w-32 h-32 flex-shrink-0 z-10 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#e4e1ee" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="none" r="45" stroke="url(#gradient)" stroke-dasharray="282.7" stroke-dashoffset="70" stroke-width="8"></circle>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#4d41df"></stop>
+<stop offset="100%" stop-color="#69e5ff"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-title-md text-title-md text-primary font-bold">75%</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant text-[10px]">to Master</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions Bento -->
+<section>
+<h2 class="font-title-md text-title-md mb-sm text-on-surface">Quick Actions</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
+<button class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col items-center justify-center gap-sm hover:border-primary hover:shadow-sm transition-all group h-32">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</div>
+<span class="font-badge-text text-badge-text text-center">Browse Matches</span>
+</button>
+<button class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col items-center justify-center gap-sm hover:border-primary hover:shadow-sm transition-all group h-32">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+</div>
+<span class="font-badge-text text-badge-text text-center">Run Skill Gap</span>
+</button>
+<button class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col items-center justify-center gap-sm hover:border-primary hover:shadow-sm transition-all group h-32">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/10 text-tertiary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</div>
+<span class="font-badge-text text-badge-text text-center">Update Availability</span>
+</button>
+<button class="bg-surface border border-outline-variant rounded-xl p-md flex flex-col items-center justify-center gap-sm hover:border-primary hover:shadow-sm transition-all group h-32">
+<div class="w-10 h-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<span class="font-badge-text text-badge-text text-center">Post Request</span>
+</button>
+</div>
+</section>
+<!-- Current Swaps Section -->
+<section>
+<div class="flex justify-between items-center mb-sm">
+<h2 class="font-title-md text-title-md text-on-surface">Current Swaps</h2>
+<a class="font-label-caps text-label-caps text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Swap Card 1 -->
+<div class="bg-surface rounded-xl p-md border border-outline-variant shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+<div class="flex flex-col md:flex-row justify-between gap-md">
+<div class="flex items-start gap-md">
+<img alt="Partner Avatar" class="w-12 h-12 rounded-full object-cover" data-alt="A small circular profile picture of an Indian female college student with long black hair, smiling warmly. She is wearing a yellow top. The background is a blurred academic library setting with soft, warm lighting. High quality, professional portrait." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkHT4IBWUFra1IqWN7Py5bQgJE0iXzOj-KJt5DqQI7QdJwtZEr95ewOeZvE0raEQrlEPrhvj4K2x5AycGPlRfmeG6y7ywjtUT7rej77KmlmNcZsl4m1CsnK7sh6gFxNDJcLEEfnYx8wTpmUzPWOVW88Ufe4evpyNOKqoH-m_Yh6OBzN3NogFBdspwGjn_NNkxNj4o4AMzR-VRh98eGi3Ym60hhsLU67ui7GoVOCpCQHAigF5JYZEw1kggdwyRkRRm9xGN2LB7hkR4"/>
+<div>
+<div class="flex items-center gap-xs mb-xs">
+<h3 class="font-title-md text-title-md text-on-surface text-base">Priya K.</h3>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-full font-label-caps text-label-caps text-[10px]">TKM Eng</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-sm">Teaching React.js basics</p>
+<div class="flex items-center gap-xs text-tertiary font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                                                Tomorrow, 2:00 PM - 3:00 PM
+                                            </div>
+</div>
+</div>
+<div class="flex flex-row md:flex-col justify-end gap-sm md:gap-xs mt-sm md:mt-0">
+<button class="bg-surface text-primary border border-primary px-4 py-2 rounded-lg font-badge-text text-badge-text hover:bg-primary-container/10 transition-colors">Join Call</button>
+<button class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors text-center py-2">Reschedule</button>
+</div>
+</div>
+</div>
+<!-- Swap Card 2 (Request) -->
+<div class="bg-surface rounded-xl p-md border border-outline-variant shadow-sm hover:shadow-md transition-shadow relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex flex-col md:flex-row justify-between gap-md">
+<div class="flex items-start gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<div class="flex items-center gap-xs mb-xs">
+<h3 class="font-title-md text-title-md text-on-surface text-base">Rahul V.</h3>
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded-full font-label-caps text-label-caps text-[10px]">Request</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-sm">Wants to learn Figma Prototyping</p>
+<div class="flex gap-xs flex-wrap">
+<span class="bg-[#9D4EDD]/10 text-[#9D4EDD] px-2 py-1 rounded-full font-label-caps text-label-caps text-[10px]">Design</span>
+<span class="bg-surface-variant text-on-surface-variant px-2 py-1 rounded-full font-label-caps text-label-caps text-[10px]">Offering: Python</span>
+</div>
+</div>
+</div>
+<div class="flex gap-sm items-center mt-sm md:mt-0">
+<button class="w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface-variant flex items-center justify-center hover:bg-error-container hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<button class="gradient-primary text-on-primary px-4 py-2 rounded-lg font-badge-text text-badge-text hover:opacity-90 transition-opacity flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="check">check</span>
+                                            Accept
+                                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Utility Rail (Spans 4 cols on XL) -->
+<div class="xl:col-span-4 flex flex-col gap-gutter">
+<!-- Campus Stats Widget -->
+<section class="bg-surface rounded-xl p-md border border-outline-variant shadow-[0_4px_20px_rgba(108,99,255,0.04)]">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" data-icon="school">school</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface">Campus Stats</h2>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-md">Top Learners @ TKM College</p>
+<div class="flex flex-col gap-sm">
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="font-badge-text text-badge-text text-on-surface-variant w-4 text-center">1</div>
+<img alt="Leaderboard 1" class="w-8 h-8 rounded-full object-cover" data-alt="A tiny profile photo of a male student with glasses. He is smiling. The background is a bright outdoor campus scene. Professional quality, suitable for a leaderboard avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhknlpV1OPxOHrPWdzQ4tfKG9WSOqFkHkl2sXDEtgwKKuP3WWeciMtYmbhOhEEDtlxksaUaXTE3pIqcPhKO5jMNRBXu4PuTO4LckWtbVnwXNIPlqK46OWl5snaJKKqgRg_jvfaTIlsjiP8MuQZHoQJI41Yh3tgDZllJdEgRNrQPTPiQsU5ImGYG5HJ1lYJkbpz7UAhyhld0qLSNVrMp1-sL7cAUn4U8x5gbMv2rY3kkteU8An8wBigCQBlZuqq9ryE2tQinbJRl1M"/>
+<span class="font-body-md text-body-md text-on-surface text-sm font-semibold">Arjun Nair</span>
+</div>
+<span class="font-badge-text text-badge-text text-primary group-hover:scale-110 transition-transform">340 ⚡</span>
+</div>
+<div class="flex items-center justify-between p-sm rounded-lg hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-sm">
+<div class="font-badge-text text-badge-text text-on-surface-variant w-4 text-center">2</div>
+<img alt="Leaderboard 2" class="w-8 h-8 rounded-full object-cover" data-alt="A tiny profile photo of a female student wearing a headset. She is looking slightly off-camera. The background is a modern indoor study area. Professional quality, suitable for a leaderboard avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMcEeXI40Y3lwUau2ZVrTd-Yav3OeeY6bG_fd5n8OpAP4m-6qY_wIbJLhGxyiRwdvNSCAAHt9ThIEyn9YSHSCD7fYoXVKx46av1j146DdLnd_f48EDH5860XhPcKUg6LUNh9kfTjkWH0pynJnsNDtLsVxaubxfR6mlpJ0LM5gGmXbEALlbL9kn-1VrE04VwHNbUwfo8HtAMBYRq1znV91fctJcPa8DM_WbyXlea-t956aSR3bUExNkUrGSibm24WC-bYQhM2JaW34"/>
+<span class="font-body-md text-body-md text-on-surface text-sm font-semibold">Meera S.</span>
+</div>
+<span class="font-badge-text text-badge-text text-primary group-hover:scale-110 transition-transform">290 ⚡</span>
+</div>
+<div class="flex items-center justify-between p-sm rounded-lg bg-primary-container/10 border border-primary/20">
+<div class="flex items-center gap-sm">
+<div class="font-badge-text text-badge-text text-primary w-4 text-center">12</div>
+<div class="w-8 h-8 rounded-full bg-surface border border-primary overflow-hidden">
+<img alt="Your avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of a young Indian male college student with short dark hair, wearing a casual light grey hoodie. He is outdoors on a bright campus with blurred greenery in the background, lit softly by natural daylight. His expression is confident and approachable, fitting a modern student social platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA8GV8H67ygaP--aVgzAsMv_73yK3wgr1n2q9xeSQe-J799_1OQddHDMNgvn7QKOY99Wk0ykiaTxwmzoN6VG8YIXG3mc1tlBPNEgV63igcypOsfNb0HJG__yWI7RAAP1WN8lIwvHT3vR8meGs-woF3NOlRPUfLobe11k7YO6pVIGJMmiN4lZF-rl5ZgOYKwF7QilK2c8QA-i5dgx8AWG1xw21atTxf0FOAVnC3e6wohPlb5Cm4_gyxKDWzhDK1mCLm3l2Atz2sdBM"/>
+</div>
+<span class="font-body-md text-body-md text-primary text-sm font-semibold">You (Afin)</span>
+</div>
+<span class="font-badge-text text-badge-text text-primary">120 ⚡</span>
+</div>
+</div>
+</section>
+<!-- Suggested Skills Widget -->
+<section class="bg-surface rounded-xl p-md border border-outline-variant shadow-sm">
+<h2 class="font-title-md text-title-md text-on-surface mb-sm">Trending Skills</h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mb-md">High demand in your network</p>
+<div class="flex flex-wrap gap-xs">
+<span class="bg-[#0077B6]/10 text-[#0077B6] px-3 py-1.5 rounded-full font-label-caps text-label-caps border border-[#0077B6]/20 cursor-pointer hover:bg-[#0077B6]/20 transition-colors">Docker</span>
+<span class="bg-[#0077B6]/10 text-[#0077B6] px-3 py-1.5 rounded-full font-label-caps text-label-caps border border-[#0077B6]/20 cursor-pointer hover:bg-[#0077B6]/20 transition-colors">TypeScript</span>
+<span class="bg-[#FB5607]/10 text-[#FB5607] px-3 py-1.5 rounded-full font-label-caps text-label-caps border border-[#FB5607]/20 cursor-pointer hover:bg-[#FB5607]/20 transition-colors">Public Speaking</span>
+<span class="bg-[#9D4EDD]/10 text-[#9D4EDD] px-3 py-1.5 rounded-full font-label-caps text-label-caps border border-[#9D4EDD]/20 cursor-pointer hover:bg-[#9D4EDD]/20 transition-colors">UI Animation</span>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-highest text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps w-full py-lg mt-auto border-t border-outline-variant dark:border-outline/10 flat no shadows">
+<div class="max-w-container-max mx-auto px-gutter flex flex-col md:flex-row justify-between items-center gap-md">
+<div class="font-bold text-primary opacity-80 hover:opacity-100 transition-opacity">SkillSwap</div>
+<div class="text-center opacity-80">© 2024 SkillSwap. Made for students, by students.</div>
+<div class="flex gap-md flex-wrap justify-center">
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Partnerships</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Language: English (IN)</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-inverse-primary underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Terms</a>
+</div>
+</div>
+</footer>
+</body></html>
