@@ -425,19 +425,30 @@
         // Protect route and load data
         onAuthStateChanged(auth, async (user) => {
             if (!user) {
-                console.log("No user, redirecting to login");
+                console.log("[Auth] No user found, redirecting to login");
                 window.location.href = 'index.html';
-            } else {
-                console.log("Logged in as:", user.email);
-                
-                // Fetch user data from Firestore
-                const userDocSnap = await getDoc(doc(db, "users", user.uid));
-                if (userDocSnap.exists()) {
-                    const userData = userDocSnap.data();
+                return;
+            }
+            console.log(`[Dashboard] User authenticated: ${user.uid}`);
+            
+            try {
+                const userDoc = await getDoc(doc(db, 'users', user.uid));
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
                     if (userData.name) {
                         const firstName = userData.name.split(' ')[0];
                         document.getElementById('dashboard-welcome-name').textContent = firstName + "!";
                     }
+                } else {
+                    console.log("[Dashboard] User document missing, redirecting to sign up.");
+                    await signOut(auth);
+                    window.location.href = 'sign_up.html';
+                    return;
+                }
+            } catch (error) {
+                console.error("[Dashboard] Error fetching user profile:", error);
+                if (error.message && error.message.includes('permission-denied')) {
+                    alert("Database access denied. Please ensure Firestore rules are correctly applied.");
                 }
             }
         });

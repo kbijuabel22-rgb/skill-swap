@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is logged in
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if the user is modifying their own document
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // 1. Users Collection
+    // Anyone logged in can read user profiles (needed for dashboards and skill matching).
+    // Users can only create or edit their OWN profile document.
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated() && isOwner(userId);
+    }
+
+    // 2. Skills Collection
+    // Anyone logged in can read skills.
+    // Anyone logged in can create a skill or update it (for the prototype).
+    match /skills/{skillId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // 3. Requests Collection
+    // Anyone logged in can read or create requests.
+    match /requests/{requestId} {
+      allow read, write: if isAuthenticated();
+    }
+
+    // 4. Fallback for any other collections you might add
+    // Deny all by default to prevent accidental data leaks
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

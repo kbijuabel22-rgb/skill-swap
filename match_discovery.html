@@ -447,6 +447,54 @@
             <span class="font-bold text-primary font-title-md">SkillSwap</span>
         </div>
     </footer>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { initializeFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDKoESaSoGW6YsNbrWZK9cJkZEmwzst4EU",
+            authDomain: "skill-swap-13607.firebaseapp.com",
+            projectId: "skill-swap-13607",
+            storageBucket: "skill-swap-13607.firebasestorage.app",
+            messagingSenderId: "1084945079828",
+            appId: "1:1084945079828:web:2e4f6804050cd2c6a19101"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = initializeFirestore(app, {
+            experimentalForceLongPolling: true
+        });
+
+        // Auth guard: redirect to sign_in if no user is logged in
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                console.log("[Auth] No user found, redirecting to sign in.");
+                window.location.href = 'sign_in.html';
+                return;
+            }
+
+            console.log(`[Match Discovery] User authenticated: ${user.uid}`);
+
+            try {
+                const userDocSnap = await getDoc(doc(db, "users", user.uid));
+                if (!userDocSnap.exists()) {
+                    console.log("[Match Discovery] User document missing. Logging out.");
+                    await signOut(auth);
+                    window.location.href = 'sign_up.html';
+                    return;
+                }
+                const userData = userDocSnap.data();
+                console.log(`[Match Discovery] Profile loaded: ${userData.displayName}`);
+            } catch (error) {
+                console.error("[Match Discovery] Firestore error:", error);
+                if (error.message && error.message.includes('permission-denied')) {
+                    console.error("[Match Discovery] Permission denied. Check Firestore rules.");
+                }
+            }
+        });
+    </script>
 </body>
 
 </html>
