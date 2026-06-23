@@ -150,6 +150,9 @@
 <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-sm cursor-pointer">
 <img alt="Student avatar with status" class="w-full h-full object-cover" data-alt="A close-up portrait of a young Indian male college student with short dark hair, wearing a casual light grey hoodie. He is outdoors on a bright campus with blurred greenery in the background, lit softly by natural daylight. His expression is confident and approachable, fitting a modern student social platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA6vz6inntRVTQl2OucxSPdaKYn-okETZSQQHrPkuhu3vbRtGjGtCUhGARaNXKwoyEyGPfk5Snd-Bx3Qno2Wjn9poJb_O1SjzEn2GjI0WBfQCP10LkcJ1Z_BiGOqwEOwzX1HcqUdFeuj3jcbr44ZOj9tlXeAWwoXy810xX6lHX88er8pv75NRX4imUtSvAffLycgbAixqu9jECKUIv27M2ZhN_0W9AB_me0bCgnv_-uh4xc77RiOoeJdATqDcdpISOlfbzDm4Sp6w"/>
 </div>
+<button id="logout-btn" class="p-2 ml-2 text-error hover:bg-error-container transition-all duration-200 rounded-full flex items-center justify-center title='Logout'">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</button>
 </div>
 </div>
 </nav>
@@ -197,7 +200,7 @@
 <!-- Decorative background element -->
 <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full gradient-primary opacity-10 blur-3xl"></div>
 <div class="z-10 w-full md:w-auto">
-<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">Welcome back, <span class="text-gradient">Afin!</span></h1>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-sm">Welcome back, <span class="text-gradient" id="dashboard-welcome-name">Afin!</span></h1>
 <p class="text-on-surface-variant font-body-md text-body-md mb-md max-w-md">Your next scheduled swap is tomorrow at 2:00 PM. You're making great progress this semester.</p>
 <div class="flex flex-wrap gap-sm">
 <div class="bg-surface border border-primary/20 rounded-lg p-sm flex items-center gap-sm">
@@ -397,4 +400,53 @@
 </div>
 </div>
 </footer>
+<script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { initializeFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDKoESaSoGW6YsNbrWZK9cJkZEmwzst4EU",
+            authDomain: "skill-swap-13607.firebaseapp.com",
+            projectId: "skill-swap-13607",
+            storageBucket: "skill-swap-13607.firebasestorage.app",
+            messagingSenderId: "1084945079828",
+            appId: "1:1084945079828:web:2e4f6804050cd2c6a19101"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        
+        // Force long-polling to bypass strict network firewalls causing offline hangs
+        const db = initializeFirestore(app, {
+            experimentalForceLongPolling: true
+        });
+
+        // Protect route and load data
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                console.log("No user, redirecting to login");
+                window.location.href = 'index.html';
+            } else {
+                console.log("Logged in as:", user.email);
+                
+                // Fetch user data from Firestore
+                const userDocSnap = await getDoc(doc(db, "users", user.uid));
+                if (userDocSnap.exists()) {
+                    const userData = userDocSnap.data();
+                    if (userData.name) {
+                        const firstName = userData.name.split(' ')[0];
+                        document.getElementById('dashboard-welcome-name').textContent = firstName + "!";
+                    }
+                }
+            }
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
 </body></html>

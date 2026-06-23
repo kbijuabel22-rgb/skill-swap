@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sign In - SkillSwap</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4d41df",
+                        "on-surface": "#1b1b24",
+                        surface: "#fcf8ff",
+                        "surface-variant": "#e4e1ee",
+                        "outline": "#777587",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex items-center justify-center p-4" style="background: linear-gradient(135deg, #e3dfff 0%, #a7edff 100%);">
+    <div class="glass-card w-full max-w-md p-8 rounded-2xl flex flex-col gap-6 shadow-2xl mx-4">
+        <div class="text-center">
+            <h2 class="text-3xl font-extrabold text-primary mb-2">Sign In</h2>
+            <p class="text-on-surface-variant font-medium">Welcome back to SkillSwap</p>
+        </div>
+
+        <div id="auth-error" class="hidden text-error bg-error-container p-3 rounded-lg text-sm font-medium"></div>
+
+        <form id="sign-in-form" class="flex flex-col gap-4">
+            <div>
+                <label class="block text-sm font-bold text-on-surface mb-1">Email</label>
+                <input type="email" id="auth-email" required class="w-full bg-white border border-outline rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary" placeholder="student@university.edu" />
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-on-surface mb-1">Password</label>
+                <input type="password" id="auth-password" required class="w-full bg-white border border-outline rounded-lg px-4 py-3 text-on-surface focus:outline-none focus:border-primary" placeholder="••••••••" />
+            </div>
+
+            <button type="submit" id="auth-submit-btn" class="w-full bg-primary hover:opacity-90 text-white font-bold py-3 rounded-xl transition-all shadow-md mt-2 flex items-center justify-center gap-2">
+                <span>Sign In</span>
+                <span class="material-symbols-outlined text-[18px]">login</span>
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <button type="button" id="auth-google-btn" class="w-full bg-white hover:bg-surface-variant text-on-surface border border-outline font-bold py-3 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2 mb-4">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" class="w-5 h-5" alt="Google Logo"/>
+                <span>Sign in with Google</span>
+            </button>
+            <a href="sign_up.html" class="text-primary hover:underline text-sm font-medium block">
+                Don't have an account? Sign Up.
+            </a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { initializeFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDKoESaSoGW6YsNbrWZK9cJkZEmwzst4EU",
+            authDomain: "skill-swap-13607.firebaseapp.com",
+            projectId: "skill-swap-13607",
+            storageBucket: "skill-swap-13607.firebasestorage.app",
+            messagingSenderId: "1084945079828",
+            appId: "1:1084945079828:web:2e4f6804050cd2c6a19101"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        
+        // Force long-polling to bypass strict network firewalls causing 'client is offline' errors
+        const db = initializeFirestore(app, {
+            experimentalForceLongPolling: true
+        });
+
+        const errorDiv = document.getElementById('auth-error');
+
+        const handleLoginResult = async (user) => {
+            const userDocSnap = await getDoc(doc(db, "users", user.uid));
+            if (!userDocSnap.exists()) {
+                await signOut(auth);
+                errorDiv.textContent = "no user's exists";
+                errorDiv.classList.remove('hidden');
+            } else {
+                const userData = userDocSnap.data();
+                const dashboard = userData.userType === 'mentor' ? 'mentor_dashboard.html' : 'student_dashboard.html';
+                window.location.href = dashboard;
+            }
+        };
+
+        document.getElementById('sign-in-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorDiv.classList.add('hidden');
+            const submitBtn = document.getElementById('auth-submit-btn');
+            submitBtn.disabled = true;
+
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                await handleLoginResult(userCredential.user);
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        document.getElementById('auth-google-btn').addEventListener('click', async () => {
+            const provider = new GoogleAuthProvider();
+            errorDiv.classList.add('hidden');
+            try {
+                const result = await signInWithPopup(auth, provider);
+                await handleLoginResult(result.user);
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
